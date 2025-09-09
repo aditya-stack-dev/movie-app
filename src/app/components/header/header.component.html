@@ -1,0 +1,20 @@
+<header class="bg-gray-800 shadow-lg">
+      <nav class="container mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+          <a [routerLink]="['/']" class="text-2xl font-bold text-blue-400 hover:text-blue-300 transition-colors">
+            🎬 Movie Discovery
+          </a>
+          
+          <div class="flex space-x-6">
+            <a [routerLink]="['/']" 
+               class="text-gray-300 hover:text-white transition-colors font-medium">
+              Home
+            </a>
+            <a [routerLink]="['/search']" 
+               class="text-gray-300 hover:text-white transition-colors font-medium">
+              Search
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>

@@ -1,0 +1,64 @@
+<div class="text-center mb-12">
+      <h1 class="text-4xl font-bold mb-4 text-white">Discover Amazing Movies</h1>
+      <p class="text-gray-400 mb-8 text-lg">Find your next favorite movie from thousands of titles</p>
+      
+      <div class="flex flex-wrap justify-center gap-4 mb-12">
+        <button 
+          *ngFor="let category of categories"
+          (click)="selectCategory(category.id)"
+          [class]="getButtonClass(category.id)"
+          class="px-8 py-4 rounded-xl text-white font-bold text-lg transition-all duration-300 transform hover:scale-105"
+        >
+          {{ category.name }}
+        </button>
+      </div>
+</div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="flex flex-col items-center justify-center py-20">
+      <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-500 mb-4"></div>
+      <p class="text-gray-400">Loading movies...</p>
+    </div>
+    
+    <!-- Error State -->
+    <div *ngIf="error" class="text-center py-12">
+      <div class="bg-red-900/50 border border-red-700 rounded-lg p-6 max-w-md mx-auto">
+        <p class="text-red-300 text-lg mb-2">⚠️ Oops! Something went wrong</p>
+        <p class="text-red-400">{{ error }}</p>
+        <button 
+          (click)="retryLoading()"
+          class="mt-4 bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition-colors"
+        >
+          Try Again
+        </button>
+      </div>
+    </div>
+    
+    <!-- Movies Grid -->
+    <div *ngIf="movies.length > 0 && !loading" class="animate-fade-in">
+      <h2 class="text-2xl font-bold text-white mb-8 text-center">
+        {{ getCategoryName(selectedCategory!) }} Movies
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        <app-movie-card 
+          *ngFor="let movie of movies"
+          [movie]="movie"
+        />
+      </div>
+    </div>
+    
+    <!-- Empty State -->
+    <div *ngIf="movies.length === 0 && !loading && !error" class="text-center py-20">
+      <div class="bg-gray-800/50 rounded-xl p-8 max-w-md mx-auto">
+        <div class="text-6xl mb-4">🎬</div>
+        <h3 class="text-xl font-semibold text-white mb-2">Ready to Explore?</h3>
+        <p class="text-gray-400 mb-4">Select a category above to discover amazing movies!</p>
+        <div class="flex justify-center gap-2">
+          <div class="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></div>
+          <div class="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+          <div class="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+        </div>
+      </div>
+    </div>
+    
+    
